@@ -1,0 +1,2 @@
+ALTER TABLE `workspace_clients` ADD `process_client_action` text DEFAULT '' NOT NULL;--> statement-breakpoint
+ALTER TABLE `workspace_clients` ADD `process_client_action_version` integer DEFAULT 0 NOT NULL;
