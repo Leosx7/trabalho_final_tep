@@ -1,0 +1,9 @@
+-- Run as the schema owner after creating a separate, non-superuser runtime role mega_app.
+-- Provision passwords through your secret manager; do not put them in migrations.
+GRANT USAGE ON SCHEMA mega_api TO mega_app;
+GRANT SELECT ON mega_api.app_users,mega_api.memberships,mega_api.tenants,mega_api.client_assignments TO mega_app;
+GRANT SELECT,UPDATE ON mega_api.clients TO mega_app;
+GRANT SELECT,INSERT ON mega_api.engineering_requests,mega_api.engineering_files TO mega_app;
+GRANT INSERT ON mega_api.activity_logs TO mega_app;
+GRANT SELECT,INSERT,UPDATE ON mega_api.payment_events,mega_api.rate_limits TO mega_app;
+-- Do not grant CREATE/DROP, membership writes, or audit UPDATE/DELETE to the runtime role.
