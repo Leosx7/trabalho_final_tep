@@ -1,0 +1,208 @@
+{
+  "activity_logs": [
+    "id",
+    "username",
+    "action",
+    "module",
+    "description",
+    "created_at"
+  ],
+  "app_settings": [
+    "key",
+    "value"
+  ],
+  "engineering_projects": [
+    "id",
+    "client_id",
+    "title",
+    "briefing",
+    "due_date",
+    "status",
+    "project_type",
+    "version",
+    "responsible",
+    "created_at"
+  ],
+  "faturas": [
+    "id",
+    "client_id",
+    "description",
+    "valor",
+    "vencimento",
+    "status",
+    "link_boleto",
+    "codigo_pix",
+    "gateway_id",
+    "gateway_state",
+    "payment_url",
+    "lock_until",
+    "created_at",
+    "created_by",
+    "paid_at"
+  ],
+  "lots": [
+    "code",
+    "name",
+    "size_m2_cents",
+    "version",
+    "updated_at",
+    "updated_by"
+  ],
+  "notification_outbox": [
+    "id",
+    "event_key",
+    "channel",
+    "client_id",
+    "project_id",
+    "invoice_id",
+    "recipient_user",
+    "destination",
+    "message",
+    "status",
+    "attempts",
+    "next_attempt",
+    "lease_token",
+    "expires_on",
+    "last_error",
+    "created_at",
+    "sent_at"
+  ],
+  "password_reset_requests": [
+    "id",
+    "username",
+    "status",
+    "created_at"
+  ],
+  "password_resets": [
+    "token_hash",
+    "username",
+    "expires_at",
+    "consumed_at",
+    "claim_id",
+    "issued_by",
+    "created_at"
+  ],
+  "process_accounts": [
+    "client_id",
+    "username",
+    "password_hash",
+    "initial_completed",
+    "disabled",
+    "version",
+    "updated_at",
+    "updated_by"
+  ],
+  "process_stages": [
+    "id",
+    "title",
+    "description",
+    "position",
+    "archived",
+    "version",
+    "updated_at",
+    "updated_by"
+  ],
+  "process_states": [
+    "client_id",
+    "stage_id",
+    "status",
+    "version",
+    "last_update_id"
+  ],
+  "process_updates": [
+    "id",
+    "client_id",
+    "stage_id",
+    "stage_title",
+    "status",
+    "message",
+    "created_at",
+    "created_by"
+  ],
+  "rate_limits": [
+    "key",
+    "window_start",
+    "attempts"
+  ],
+  "reservations": [
+    "id",
+    "lot_code",
+    "owner_id",
+    "client_name",
+    "phone",
+    "house_id",
+    "desired_changes",
+    "created_at"
+  ],
+  "team_credentials": [
+    "username",
+    "password_hash",
+    "initial_completed",
+    "version",
+    "updated_at",
+    "updated_by"
+  ],
+  "team_profiles": [
+    "username",
+    "role",
+    "email",
+    "phone"
+  ],
+  "workspace_clients": [
+    "id",
+    "name",
+    "created_at",
+    "created_by",
+    "deleted_at",
+    "deleted_by",
+    "email",
+    "phone",
+    "gateway_customer_id",
+    "designer_username"
+  ],
+  "workspace_files": [
+    "id",
+    "section",
+    "category",
+    "stage",
+    "client_id",
+    "title",
+    "name",
+    "content_type",
+    "size",
+    "object_key",
+    "created_at",
+    "created_by",
+    "purpose",
+    "deleted_at",
+    "deleted_by",
+    "updated_at",
+    "updated_by",
+    "project_id"
+  ],
+  "workspace_installments": [
+    "id",
+    "client_id",
+    "description",
+    "amount_cents",
+    "due_date",
+    "paid_at",
+    "paid_by",
+    "created_at"
+  ],
+  "workspace_payment_events": [
+    "id",
+    "installment_id",
+    "action",
+    "actor",
+    "created_at"
+  ],
+  "workspace_requirements": [
+    "id",
+    "client_id",
+    "title",
+    "received",
+    "created_at",
+    "updated_by"
+  ]
+}
