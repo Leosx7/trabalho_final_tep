@@ -1,0 +1,1 @@
+ALTER TABLE `reservations` ADD `desired_changes` text DEFAULT '' NOT NULL;

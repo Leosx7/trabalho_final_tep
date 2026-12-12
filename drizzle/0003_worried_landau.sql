@@ -1,0 +1,1 @@
+ALTER TABLE `workspace_files` ADD `purpose` text DEFAULT '' NOT NULL;
