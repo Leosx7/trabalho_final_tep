@@ -1,0 +1,14 @@
+import {S3Client} from '@aws-sdk/client-s3';
+import {s3Storage} from './storage/private-storage.js';
+import {readEnv} from './config/env.js';
+import {makePool} from './db/pool.js';
+import {oidcVerifier} from './security/auth.js';
+import {clamScan} from './security/uploads.js';
+import {createApp} from './app.js';
+const config=readEnv();const db=makePool(config);
+const storage=config.PORTAL_ENABLED?s3Storage(new S3Client({region:config.STORAGE_REGION,endpoint:config.STORAGE_ENDPOINT,maxAttempts:2}),config.STORAGE_BUCKET!):undefined;
+const app=createApp(db,config,oidcVerifier(config),path=>clamScan(path,config.CLAMDSCAN_BIN),storage);
+const server=app.listen(config.PORT,'0.0.0.0',()=>console.info(JSON.stringify({event:'listening',port:config.PORT})));
+server.requestTimeout=60000;server.headersTimeout=15000;server.keepAliveTimeout=5000;
+const close=()=>{server.close(()=>{void db.end().then(()=>process.exit(0));});setTimeout(()=>process.exit(1),10000).unref();};
+process.once('SIGTERM',close);process.once('SIGINT',close);
