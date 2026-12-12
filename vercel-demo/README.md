@@ -1,0 +1,2 @@
+# Demonstração Vercel
+Versão estática separada do código original. Dados fictícios persistem apenas em localStorage. Sem autenticação real, banco remoto, upload de conteúdo ou integrações. O fluxo funcional é cadastro de solicitação e atualização de status. Outras seções são visualizações demonstrativas. Execute `npm test` nesta pasta para testar as regras adaptadas. Para o software original, use o README da raiz.
